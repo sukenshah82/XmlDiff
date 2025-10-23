@@ -1,0 +1,37 @@
+# XPath Ignore Patterns - Default Configuration
+# ==================================================
+# This file defines XPath patterns that will be excluded from XML diff comparison.
+# These patterns are automatically loaded at service initialization and merged with
+# any patterns provided via the API (DiffOptions.ignoreXpaths field).
+#
+# Format:
+# - One XPath pattern per line
+# - Comments start with #
+# - Empty lines are ignored
+# - Patterns are case-sensitive
+# - Supports exact XPath matches
+#
+# Example patterns:
+# /trade[1]/@version                    - Ignores version attribute
+# /trade[1]/lastModified[1]/text()      - Ignores lastModified text content
+# //auditInfo[1]                        - Ignores all auditInfo elements
+# ==================================================
+
+# Version attributes (commonly auto-incremented, not business-relevant)
+/trade[1]/@version
+/document[1]/@version
+
+# Timestamp fields (auto-generated, not business-relevant)
+/trade[1]/lastModified[1]/text()[1]
+/trade[1]/createdDate[1]/text()[1]
+/trade[1]/updatedDate[1]/text()[1]
+
+# Audit information (system-generated metadata)
+/trade[1]/auditInfo[1]
+/trade[1]/modifiedBy[1]/text()[1]
+/trade[1]/createdBy[1]/text()[1]
+
+# Add your custom ignore patterns below this line
+# --------------------------------------------------
+
+
